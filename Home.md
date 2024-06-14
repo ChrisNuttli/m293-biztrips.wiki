@@ -58,5 +58,3 @@ Anforderungen:
 - Das System muss eine UI für die Buchung von Trips zur Verfügung stellen.
 - Das System muss eine UI für das Stornieren von Trips zur Verfügung stellen.
 
-4. Als User möchte ich mit meinen Mitarbeitern Links zu Trips teilen, damit eine Auswahl im Team gemacht werden kann.
-
