@@ -29,11 +29,11 @@ Anforderungen:
 - User sollen die folgenden Daten zur Filterung setzen können:
   - Start- und Enddatum
   - Teilnehmermenge (Min & Max)
-  - Startgebot
+  - Preisbereich
 
 - Das System muss die relevanten Eckdaten abspeichern können.
 - Das System muss die angebotenen Trips auslesen können.
-- Das System muss ein geeignetes Interface zur Setzung der gewünsten Filter bereitstellen.
+- Das System muss eine geeignete UI zur Setzung der gewünsten Filter bereitstellen.
 
 2. Als User möchte ich eigene Trips erstellen, bearbeiten und entfernen können, damit andere User diese buchen können.
 
@@ -58,3 +58,21 @@ Anforderungen:
 - Das System muss eine UI für die Buchung von Trips zur Verfügung stellen.
 - Das System muss eine UI für das Stornieren von Trips zur Verfügung stellen.
 
+### Datenbankstruktur
+
+``` ts
+trips: {
+	tripId: Number;
+	minParticipants: Number;
+	maxParticipants: Number;
+	priceInUSCent: Number;
+	dateSlots?:{
+		startdate: Date;
+		enddate: Date;
+		bookedByUserId?: Number;
+	}[],
+},
+user: {
+
+}
+```
