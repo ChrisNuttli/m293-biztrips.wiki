@@ -3,32 +3,40 @@
 ## Struktur
 
 ``` ts
-interface Trips {
-	tripId: Number;
-	creatorId: Number;
-	minParticipants: Number;
-	maxParticipants: Number;
-	priceInUSCent: Number;
-	dateSlots?:{
-		startdate: Date;
-		enddate: Date;
-		bookedByUserId?: Number;
-	}[];
-}
-
-interface TripInstance {
-	instanceId: Number;
-	tripId: Number;
-	startdate: Date;
-	enddate: Date;
-}
-
 interface User {
-	userId: Number;
+	userID: Number;
 	email: String;
 	password: String;
 	firstname: String;
 	lastname: String;
+}
+
+interface Trips {
+	tripID: Number;
+	creatorIDFK: Number;
+	minParticipants: Number;
+	maxParticipants: Number;
+	price: Number;
+}
+
+interface TripInstance {
+	instanceID: Number;
+	tripIDFK: Number;
+	startDate: Date;
+	endDate: Date;
+}
+
+interface Booking {
+	bookingID: Number;
+	customerIDFK: Number;
+	tripInstanceIDFK: Number;
+	status: "booked"|"cancelled"|"done";
+}
+
+interface UserBookingJcnTbl {
+	userIDFK: Number;
+	bookingIDKF: Number;
+	status: "pending"|"accepted"|"declined";
 }
 ```
 
@@ -59,7 +67,7 @@ erDiagram
 		int creatorIDFK FK
 		int minParticipants
 		int maxParticipants
-		int priceInUSCent
+		decimal price
 	}
 
 	TripInstance {
@@ -70,14 +78,16 @@ erDiagram
 	}
 
 	UserBookingJcnTbl {
-		int userIDFS PK, FK
+		int userIDFK PK, FK
 		int bookingIDFK PK, FK
+		string status "can only be 'pending', 'accepted' oder 'declined' (default: 'pending')"
 	}
 
 	Booking {
 		int bookingID PK
+		int customerIDFK FK
 		int tripInstanceIDFK FK
-		string status "can only be 'booked', 'cancelled' or 'completed' (default: 'booked')"
+		string status "can only be 'booked', 'cancelled' or 'done' (default: 'booked')"
 	}
 
 	User ||..o{ Trip : ""
