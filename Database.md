@@ -3,7 +3,7 @@
 ## Struktur
 
 ``` ts
-trips: {
+interface Trips {
 	tripId: Number;
 	creatorId: Number;
 	minParticipants: Number;
@@ -13,9 +13,10 @@ trips: {
 		startdate: Date;
 		enddate: Date;
 		bookedByUserId?: Number;
-	}[],
-},
-user: {
+	}[];
+}
+
+interface User {
 	userId: Number;
 	email: String;
 	password: String;
