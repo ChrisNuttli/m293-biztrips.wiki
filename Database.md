@@ -16,6 +16,15 @@ interface Trips {
 	}[];
 }
 
+
+
+interface TripInstance {
+	instanceId: Number;
+	tripId: Number;
+	startdate: Date;
+	enddate: Date;
+}
+
 interface User {
 	userId: Number;
 	email: String;
@@ -23,4 +32,12 @@ interface User {
 	name: String;
 	lastname: String;
 }
+```
+
+``` mermaid
+erDiagram
+    User ||..o{ Trip : creates
+    Trip ||..o{ TripInstance : includes
+    User }|..o{ Booking : books
+    Booking |o..|| TripInstance : reserves
 ```
