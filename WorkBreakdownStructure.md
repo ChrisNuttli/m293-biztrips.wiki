@@ -1,53 +1,97 @@
 # Arbeitsaufteilung
-
 ## API Endpunkte
+### Database
+
 ```plantuml
 @startwbs
-* api
-** user
-*** c - postUser
-*** r - getUser
-*** r - authenticateUser
-*** d - deleteUser
+- GET /
+	- GET /trips
+	- GET /login
+	- GET /register
+	- GET /user
+		- GET /trips
+		- GET /bookings
 
-** trip
-*** c - postTrip
-*** r - getTrip
-*** r - getTrips
-*** u - updateTrip
-*** d - deleteTrip
+	+ /api
+		+ /user
+			-_ getUser
+			-_ postUserLogin
+			+_ putUser
+			+_ deleteUser
 
-** tripInstance
-*** c - postTripInstance
-*** r - getTripInstance
-*** r - getTripInstances
-*** u - updateInstance
-*** d - deleteInstance
+		- /booking
+			-_ getBooking
+			-_ getBookings
+			+_ putBooking
+			+_ patchBooking
 
-** booking
-*** c - postBooking
-*** r - getBooking
-*** r - getBookings
-*** u - updateBookingStatus
+		+ /userBooking
+			-_ getBookingsByUser
+			-_ getUsersByBooking
+			+_ putUserBooking
+			+_ patchUserBooking
+		
+		- /trip
+			-_ getTrip
+			-_ getTrips
+			+_ putTrip
+			+_ patchTrip
+			+_ deleteTrip
 
-** userBooking
-*** c - postUserBooking
-*** r - getBookingsByUser
-*** r - getUsersByBooking
-*** u - updateUserBooking
-
+		+ /tripInstance
+			-_ getTripInstance
+			-_ getTripInstances
+			+_ putTripInstance
+			+_ patchInstance
+			+_ deleteInstance
 @endwbs
 ```
 
-## Pages
+### Pages
 
 ```plantuml
 @startwbs
 * /
-** login
-** registration
-** trips
-*** new
-*** [tripID]
+** /trips
+** /login
+** /register
+** /user
+** /user/trips
+** /user/bookings
+@endwbs
+```
+
+## Pages & Components
+
+```plantuml
+@startwbs
+* UI
+** /
+*** layoutMask
+****_ navigation
+****_ login/logout-button
+
+** /trips
+***_ tripCard
+***_ tripsGrid
+***_ tripsFilter
+
+** /login
+***_ loginUI
+
+** /register
+***_ registrationUI
+
+** /user/
+***_ dashboard
+
+** /user/trips
+***_ tripList
+***_ tripManager
+
+** /user/bookings
+***_ bookingsList
+***_ bookingManager
+
 @endwbs
 ```
