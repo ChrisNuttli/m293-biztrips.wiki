@@ -21,51 +21,23 @@ Anforderungen:
 - Das System muss die verfügbaren Trips unter Berücksichtigung der angegebenen Filter auslesen können.
 - Das System muss eine geeignete UI zur Setzung der gewünsten Filter bereitstellen.
 
-2. Als User möchte ich mich authentifizieren können, um Trips buchen und anbieten zu können.
+2. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
 
 Anforderungen:
-- Nicht eingeloggte User sollen sich registrieren können.
-- Nicht eingeloggte User sollen sich einloggen können.
-- Eingeloggte User sollen sich ausloggen können.
-- User sollen sich nur einmal pro email registrieren können.
-
-- Das System muss email und passwort der User abspeichern können.
-- Das System muss die angegebene email und passwort mit dem datenbankinhalt abgleichen können.
-- Das System muss erkennen können, ob ein user eingeloggt ist.
-- Das System muss eine UI für die Registrierung zur verfügung stellen.
-- Das System muss eine UI für das Login zur Verfügung stellen.
-
-3. Als User möchte ich eigene Trips erstellen, bearbeiten und entfernen können, damit andere User diese buchen können.
-
-Anforderungen:
-- Um Trips zu erstellen, bearbeiten oder entfernen, muss ein User eingeloggt sein.
-- User können nur Trips die sie selbst erstellt haben bearbeiten und entfernen.
-- Anbieter sollen Trips mehrmals an verschiedenen Datums durchführen lassen können.
-- Trips ohne definierte Durchführungsdaten sollen als nicht verfügbar angezeigt werden.
-- Wenn eine Tripdurchführung gebucht wird, soll diese nicht mehr für andere User zur Verfügung stehen.
-
-- Das System muss die verschiedenen Durchführungen eines Trips abspeichern können.
-- Das System muss Buchungen, anhand der gewählten Tripdurchführung auslesen können.
-- Das System muss ein Interface zum Erfassen und Bearbeiten der Tripdaten zur Verfügung stellen.
-
-1. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
-
-Anforderungen:
-- Um Trips zu buchen, muss ein User eingeloggt sein.
-- Der User der die Buchung erstellt, soll andere Teammitglieder einladen können.
-- User sollen Trips anhand der verfügbaren Durchführungen buchen können.
-- User sollen die Trips an denen sie Teilnehmen in einer liste einsehen können.
+- Um Trips zu buchen, muss ein User seine Kontaktdaten abgeben.
+- Der User soll während der Buchung angeben können, wie viele Teilnehmer beim Trip dabei sind.
 
 - Das System muss Buchungen für Trips abspeichern können.
 - Das System muss mehrere Teilnehmer pro Buchung abspeichern können.
-- Das System muss eine Möglichkeit User zu authentifizieren zur Verfügung stellen.
-- Das System muss eine UI für das buchunen von Trips zur Verfügung stellen.
+- Das System muss eine UI für das Buchen von Trips zur Verfügung stellen.
 
-5. Als User möchte ich die von mir gebuchten Trips stornieren können.
+3. Als User möchte ich meetings die auf Trips durchgeführt werden einplanen können.
 
 Anforderungen:
-- Um Trips stornieren zu können, muss ein User eingeloggt sein.
+- Die Meetings werden beim Buchungsprozess angegeben.
+- Für ein Meeting muss ein Hotel, die Anzahl der Teilnehmer und ein Zeitpunkt angegeben werden.
+- Die verfügbaren Hotels und deren verfügbaren Terminzeiten sollen anhand des gewählten Trips zur Auswahl stehen.
 
-- Das System muss eine möglichkeit User zu authentifizieren zur Verfügung stellen.
-- Das System muss den User der die Buchung erstellt hat, identifizieren können.
-- Das System muss eine UI für das Stornieren von Trips zur Verfügung stellen.
+- Das System muss die verfügbaren Hotels anhand des Trips auslesen können.
+- Das System muss pro die möglichen hotels zu den Trips abspeichern können.
+- Das Systen muss die gebuchten terminzeiten der Hotels abspeichern können.
