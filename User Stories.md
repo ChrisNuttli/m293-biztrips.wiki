@@ -1,10 +1,8 @@
 # User Stories
 
 1. Als User möchte ich Trips die zum Angebot stehen anhand von relevanten Eckdaten filtern können, damit ich effizienter einen geeigneten Trip auswählen kann.
-2. Als User möchte ich mich authentifizieren können, um Trips buchen und anbieten zu können.
-3. Als User möchte ich Trips erstellen, bearbeiten und löschen können, damit andere User diese buchen können.
-4. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
-5. Als User möchte ich die von mir gebuchten Trips stornieren können.
+2. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
+3. Als User möchte ich meetings die auf Trips durchgeführt werden einplanen können.
 
 ## Anforderungsdetails
 
