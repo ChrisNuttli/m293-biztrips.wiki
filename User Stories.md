@@ -6,7 +6,7 @@ Anforderungen:
 - [ ] User sollen mehrere Filter gleichzeitig anwenden können.
 - [ ] User sollen die folgenden Daten zur Filterung setzen können:
   - [ ] Start- und Enddatum
-  - [ ] Teilnehmermenge (Min & Max)
+  - [ ] Land
   - [ ] Preisbereich
 
 - [x] Das System muss die relevanten Eckdaten abspeichern können.
@@ -16,14 +16,16 @@ Anforderungen:
 2. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
 
 Anforderungen:
-- [ ] Um Trips zu buchen, muss ein User seine Kontaktdaten abgeben.
+- [ ] Der User soll zwischen Zahlung via Kreditkarte oder Rechnung auswählen können.
 - [ ] Der User soll während der Buchung angeben können, wie viele Teilnehmer beim Trip dabei sind.
 
 - [x] Das System muss Buchungen für Trips abspeichern können.
 - [x] Das System muss mehrere Teilnehmer pro Buchung abspeichern können.
 - [ ] Das System muss eine UI für das Buchen von Trips zur Verfügung stellen.
+- [ ] Das System muss die gewählte Zahlungsart speichern können.
+- [ ] Das System muss die Rechnungsadresse speichern können.
 
-3. Als User möchte ich Meetings die auf Trips durchgeführt werden einplanen können.
+1. Als User möchte ich Meetings die auf Trips durchgeführt werden einplanen können.
 
 Anforderungen:
 - [ ] Die Meetings werden beim Buchungsprozess angegeben.
