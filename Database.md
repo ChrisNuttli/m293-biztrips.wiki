@@ -51,7 +51,7 @@ interface Flights {
 	};
 }
 
-interface Meetings {
+interface MeetingRoomBooking {
 	bookingIDFK: Number;
 	meetingRoomIDFK: Number;
 	date: [Number, Number, Number];
