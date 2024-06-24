@@ -6,6 +6,34 @@ newflight/
 newhotel/
 newairport/
 
+# Forms
+## Book Trip
+
+
+## Book Flight
+
+## Book HotelRoom
+
+## Book Meetingroom
+
+## Add Customer
+
+## Add Hotel
+
+## Add Hotelrooms
+
+## Add Meetingrooms
+
+## Update Hotelrooms
+
+## Update Meetingrooms
+
+## Add Airport
+
+## Add Flight
+
+## Update Flight
+
 # API-Endpunkte
 
 | Method 	| Endpoint 												|
