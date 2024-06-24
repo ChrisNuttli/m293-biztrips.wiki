@@ -3,21 +3,15 @@
 ## Struktur
 
 ``` ts
-interface Trips {
-	tripID: Number;
-	flightIDFK: Number;
-	hotelIDFK: Number;
-	image: String;
-}
-
-interface Airport {
+interface Airports {
 	airportID: Number;
 	airportCode: String;
-	country: String;
+	airportName: String;
+	countries: String[];
 	city: String;
 }
 
-interface Hotel {
+interface Hotels {
 	hotelID: Number;
 	nearAirportIDFK: Number[];
 	name: String;
@@ -26,15 +20,25 @@ interface Hotel {
 	contactFirstname: String;
 	contactLastname: String;
 	contactEmail: String;
-	availableMeetingRooms: {
-		meetingRoomID: Number;
-		maxParticipants: Number;
-		utilities: String[];
-		pricePerDay: Number;
-	}[];
 }
 
-interface Flight {
+interface MeetingRooms {
+	meetingRoomID: Number;
+	hotelID: Number;
+	pricePerHour: Number;
+	capacity: Number;
+	utilities: String[];
+}
+
+interface HotelRooms {
+	hotelRoomID: Number;
+	hotelID: Number;
+	capacity: Number;
+	pricePerNight: Number;
+	conditions: String[];
+}
+
+interface Flights {
 	flightID: Number;
 	fromAirportIDFK: Number;
 	toAirportIDFK: Number;
@@ -44,34 +48,49 @@ interface Flight {
 		premiumEconomy: Number;
 		business: Number;
 		first: Number;
-	}
+	};
 }
 
-interface Booking {
+interface Meetings {
+	bookingIDFK: Number;
+	meetingRoomIDFK: Number;
+	date: [Number, Number, Number];
+	startTime: [Number, Number];
+	endTime: [Number, Number];
+}
+
+interface FlightBookings {
+	bookingIDFK: Number;
+	customerIDFK: Number;
+	flightIDFK: Number;
+	departureDateTime: [Number, Number, Number, Number, Number];
+	arrivalDateTime: [Number, Number, Number, Number, Number];
+	class: "economy"| "premium economy" | "business" | "first";
+	price: Number;
+}
+
+interface HotelroomBookings {
+	bookingIDFK: Number;
+	customerIDFK: Number;
+	hotelRoomIDFK: Number;
+	checkinDateTime: [Number, Number, Number, Number, Number];
+	checkoutDateTime: [Number, Number, Number, Number, Number];
+	price: Number;
+}
+
+interface Customers {
+	customerID: String;
+	firstname: String;
+	lastname: String;
+	address: String;
+	city: String;
+	email: String;
+}
+
+interface Bookings {
 	bookingID: Number;
-	tripIDFK: Number;
-	hotelIDFK: Number;
 	startDate: [Number, Number, Number];
 	endDate: [Number, Number, Number];
-	meetings: {
-		roomIDFK: Number;
-		startDateTime: [Number, Number, Number, Number, Number];
-		endDateTime: [Number, Number, Number, Number, Number];
-	}[];
-	participants: {
-		fullName: String;
-		email: String;
-	}[];
-	
-	paymentMethod: "credit"|"mail";
-	paymentDetails?: {
-		firstname: String;
-		lastname: String;
-		company?: String;
-		address: String;
-		city: String;
-		email: String;
-	};
 }
 ```
 

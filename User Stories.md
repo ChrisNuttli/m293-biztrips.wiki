@@ -14,11 +14,11 @@ Anforderungen:
 - [ ] Das System muss Zimmerangebote von Hotels abändern können. 									(PUT api/hotels/:hotelID/rooms/:roomID)
 - [ ] Das System muss Zimmerangebote von Hotels entfernen können. 									(DELETE api/hotels/:hotelID/rooms/:roomID)
 - [ ] Das System muss eine Seite zum eintragen von Meetingräumen zur verfügung stellen.				(GET newmeetingroom/)
-- [ ] Das System muss Meetingraumangebote von Hotels abspeichern können. 							(POST api/hotels/:hotelID/meetings/)
-- [ ] Das System muss Meetingraumangebote von Hotels abändern können. 								(PUT api/hotels/:hotelID/meetings/:meetingRoomID)
-- [ ] Das System muss Meetingraumangebote von Hotels entfernen können. 								(DELETE api/hotels/:hotelID/meetings/:meetingRoomID)
+- [ ] Das System muss Meetingraumangebote von Hotels abspeichern können. 							(POST api/hotels/:hotelID/meetingrooms/)
+- [ ] Das System muss Meetingraumangebote von Hotels abändern können. 								(PUT api/hotels/:hotelID/meetingrooms/:meetingRoomID)
+- [ ] Das System muss Meetingraumangebote von Hotels entfernen können. 								(DELETE api/hotels/:hotelID/meetingrooms/:meetingRoomID)
 
-1. Als Airlinebetreiber möchte ich Flüge eintragen können, damit Kunden diese Buchen können.
+2. Als Airlinebetreiber möchte ich Flüge eintragen können, damit Kunden diese Buchen können.
 
 Anforderungen:
 - [ ] Airlinebetreiber müssen die abflugs- und ankunftsflughäfen angeben.
@@ -32,7 +32,7 @@ Anforderungen:
 - [ ] Das System muss Flughäfen abspeichern können 													(POST api/airports/)
 - [ ] Das System muss Flughäfen auslesen können 													(GET api/airports/[:airportID])
 
-1. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
+3. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
 
 Anforderungen:
 - [ ] Kunden sollen einen Start- und Zielort angeben können.
@@ -47,5 +47,6 @@ Anforderungen:
 
 - [ ] Das System muss eine Seite für das Buchen von Trips zur Verfügung stellen. 					(GET booking/)
 - [ ] Das System muss Buchungen abspeichern können. 												(POST api/booking/)
+- [ ] Das System muss Meetings abspeichern können. 													(POST api/meetings/)
 - [ ] Das System muss Hotels anhand des Zielflughafens auslesen können. 							(GET api/hotels/)
 - [ ] Das System muss Flüge anhand der Start und Zielorte auslesen können. 							(GET api/flights/)
