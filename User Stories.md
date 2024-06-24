@@ -1,42 +1,51 @@
 ## User Stories
 
-1. Als User möchte ich Trips die zum Angebot stehen anhand von relevanten Eckdaten filtern können, damit ich effizienter einen geeigneten Trip auswählen kann.
+1. Als Hotelbetreiber möchte ich mein Hotel eintragen können, damit Kunden räume buchen können.
 
 Anforderungen:
-- [ ] User sollen mehrere Filter gleichzeitig anwenden können.
-- [ ] User sollen die folgenden Daten zur Filterung setzen können:
-  - [ ] Start- und Enddatum
-  - [ ] Land
-  - [ ] Preisbereich
+- [ ] Hotelbetreiber können nahegelegene Flughäfen angeben.
+- [ ] Hotelbetreiber müssen ihre Zimmerangebote mit Preisen, Kapazitäten und Konditionen abgeben.
+- [ ] Hotelbetreiber können ihre Meetingraumangebote mit Preisen, Kapazitäten und Konditionen angeben.
 
-- [x] Das System muss die relevanten Eckdaten abspeichern können.
-- [ ] Das System muss die verfügbaren Trips unter Berücksichtigung der angegebenen Filter auslesen können.
-- [ ] Das System muss eine geeignete UI zur Setzung der gewünsten Filter bereitstellen.
+- [ ] Das System muss eine Seite zum eintragen von Hotels zur verfügung stellen. 					(GET newhotel/)
+- [ ] Das System muss Hotels abspeichern können. 													(POST api/hotels/[:hotelID])
+- [ ] Das System muss eine Seite zum eintragen von Hotelräumen zur verfügung stellen. 				(GET newhotelroom/)
+- [ ] Das System muss Zimmerangebote von Hotels abspeichern können. 								(POST api/hotels/:hotelID/rooms/)
+- [ ] Das System muss Zimmerangebote von Hotels abändern können. 									(PUT api/hotels/:hotelID/rooms/:roomID)
+- [ ] Das System muss Zimmerangebote von Hotels entfernen können. 									(DELETE api/hotels/:hotelID/rooms/:roomID)
+- [ ] Das System muss eine Seite zum eintragen von Meetingräumen zur verfügung stellen.				(GET newmeetingroom/)
+- [ ] Das System muss Meetingraumangebote von Hotels abspeichern können. 							(POST api/hotels/:hotelID/meetings/)
+- [ ] Das System muss Meetingraumangebote von Hotels abändern können. 								(PUT api/hotels/:hotelID/meetings/:meetingRoomID)
+- [ ] Das System muss Meetingraumangebote von Hotels entfernen können. 								(DELETE api/hotels/:hotelID/meetings/:meetingRoomID)
 
-2. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
-
-Anforderungen:
-- [ ] Der User soll zwischen Zahlung via Kreditkarte oder Rechnung auswählen können.
-- [ ] Der User soll während der Buchung angeben können, wie viele Teilnehmer beim Trip dabei sind.
-
-- [x] Das System muss Buchungen für Trips abspeichern können.
-- [x] Das System muss mehrere Teilnehmer pro Buchung abspeichern können.
-- [ ] Das System muss eine UI für das Buchen von Trips zur Verfügung stellen.
-- [ ] Das System muss die gewählte Zahlungsart speichern können.
-- [ ] Das System muss die Rechnungsadresse speichern können.
-
-1. Als User möchte ich Meetings die auf Trips durchgeführt werden einplanen können.
+1. Als Airlinebetreiber möchte ich Flüge eintragen können, damit Kunden diese Buchen können.
 
 Anforderungen:
-- [ ] Die Meetings werden beim Buchungsprozess angegeben.
-- [ ] Für ein Meeting muss ein Hotel, die Anzahl der Teilnehmer und ein Zeitpunkt angegeben werden.
-- [ ] Die verfügbaren Hotels und deren verfügbaren Terminzeiten sollen anhand des gewählten Trips zur Auswahl stehen.
-- [ ] Es müssen mehrere Meetings pro Trip geplant werden können.
+- [ ] Airlinebetreiber müssen die abflugs- und ankunftsflughäfen angeben.
+- [ ] Airlinebetreiber müssen die Preise pro Kabinenklasse für Flüge angeben.
 
-- [ ] Das System muss die verfügbaren Hotels anhand des Trips auslesen können.
-- [x] Das System muss pro die möglichen Hotels zu den Trips abspeichern können.
-- [x] Das System muss die Meetingräume der einzelnen Hotels mit deren Teilnehmerlimiten abspeichern können.
-- [x] Das Systen muss die gebuchten Terminzeiten der Meetingräume abspeichern können.
+- [ ] Das System muss eine Seite zur Erfassung von Flügen zur verfügung stellen. 					(GET flight/)
+- [ ] Das System muss Flüge abspeichern können. 													(POST api/flights/[:flightID])
+- [ ] Das System muss Flüge abändern können. 														(PUT api/flights/:flightID)
+- [ ] Das System muss Flüge entfernen können. 														(DELETE api/flights/:flightID)
+- [ ] Das System muss eine Seite zur Erfassung von Flughäfen zur verfügung stellen. 				(GET newairport/)
+- [ ] Das System muss Flughäfen abspeichern können 													(POST api/airports/)
+- [ ] Das System muss Flughäfen auslesen können 													(GET api/airports/[:airportID])
 
-## Diagramm
+1. Als User möchte ich Trips für mich und mein Team buchen können, damit ich weniger organisatorischen Aufwand habe.
 
+Anforderungen:
+- [ ] Kunden sollen einen Start- und Zielort angeben können.
+- [ ] Kunden sollen anhand der eingegeben Start- und Zielorte Flüge und deren Kabinenklassen aussuchen können.
+- [ ] Kunden sollen mehrere Flüge mit unterschiedlichen Kabinenklassen buchen können.
+- [ ] Kunden sollen anhand des Zielorts ein Hotel aussuchen können.
+- [ ] Kunden sollen Räume für Meetings anhand des Hotelangebots buchen können.
+- [ ] Kunden sollen mehrere Hotelräume aus unterschiedlichen Preisklassen buchen können.
+
+- [ ] Es sollen mehrere Meetings pro Trip gebucht werden können.
+- [ ] Auf der Bestätigungsansicht soll eine Kostenaufstellung mit dem vollen Preis angezeigt werden.
+
+- [ ] Das System muss eine Seite für das Buchen von Trips zur Verfügung stellen. 					(GET booking/)
+- [ ] Das System muss Buchungen abspeichern können. 												(POST api/booking/)
+- [ ] Das System muss Hotels anhand des Zielflughafens auslesen können. 							(GET api/hotels/)
+- [ ] Das System muss Flüge anhand der Start und Zielorte auslesen können. 							(GET api/flights/)
