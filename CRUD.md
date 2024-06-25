@@ -1,18 +1,18 @@
 # Seiten
 
-/ (home)
-newbooking/
-flights/
-flights/:flightID
-hotels/
-hotels/:hotelID
-newairport/
+/ (home)\
+newbooking/\
+flights/\
+flights/:flightID\
+hotels/\
+hotels/:hotelID\
+newairport/\
 
 # Forms
 ## Book Trip
 
-Page: newbooking/
-Method: GET & POST
+Page: newbooking/\
+Method: GET & POST\
 Endpoints:
 - api/booking/
 - api/booking/participant/
@@ -24,145 +24,145 @@ Type: Multi-Stage
 Elements:
 *Stage 1 - Datum und Teilnehmer*
 
-date-input	startDate
-date-input	endDate
+date-input	startDate\
+date-input	endDate<>
 
 **Mehrere Einträge möglich**
-text-input	participantFirstname
-text-input	participantLastname
-text-input	participantAddress
-text-input	participantCity
-text-input	participantEmail
+text-input	participantFirstname\
+text-input	participantLastname\
+text-input	participantAddress\
+text-input	participantCity\
+text-input	participantEmail\
 
 *Stage 2 - Flugtickets*
 
-**Mehrere Einträge möglich**
-dropdown	fromAirport
-dropdown	toAirport
-date-input	departureDateTime
-date-input	arrivalDateTime
-dropdown 	airline
-radiobutton	class
-dropdown	participant
+**Mehrere Einträge möglich**\
+dropdown	fromAirport\
+dropdown	toAirport\
+date-input	departureDateTime\
+date-input	arrivalDateTime\
+dropdown 	airline\
+radiobutton	class\
+dropdown	participant\
 
 *Stage 3 - Hotelzimmer*
 
 dropdown	Hotel
 
-**Mehrere Einträge möglich**
-date-input	checkinDateTime
-date-input	checkoutDateTime
-dropdown	participant
-dropdown	hotelRoom
+**Mehrere Einträge möglich**\
+date-input	checkinDateTime\
+date-input	checkoutDateTime\
+dropdown	participant\
+dropdown	hotelRoom\
 
 *Stage 4 - Meetings*
 
-**Mehrere Einträge möglich**
-dropdown	meetingRoom
-date-input	date
-time-input	startTime
-time-input	endTime
+**Mehrere Einträge möglich**\
+dropdown	meetingRoom\
+date-input	date\
+time-input	startTime\
+time-input	endTime\
 
 ## Add Hotel
 
-Page: hotels/
-Method: POST
+Page: hotels/\
+Method: POST\
 Endpoints:
 - /api/hotels/
 Type: Single-Stage
 
 Elements:
 
-text-input	name
-text-input	address
-text-input	city
-text-input	contactFirstname
-text-input	contactLastname
+text-input	name\
+text-input	address\
+text-input	city\
+text-input	contactFirstname\
+text-input	contactLastname\
 text-input	contactEmail
 
-**Mehrere Einträge möglich**
+**Mehrere Einträge möglich**\
 dropdown	nearAirports
 
 ## Add Hotelrooms
 
-Page: hotels/:hotelID/
-Method: POST
+Page: hotels/:hotelID/\
+Method: POST\
 Endpoints:
 - /api/hotels/:hotelID/rooms/
 Type: Single-Stage
 
 Elements:
 
-hidden-input		hotelID
-text-input			roomNr
-number-input		capacity
-number-input		pricePerNight
+hidden-input		hotelID\
+text-input			roomNr\
+number-input		capacity\
+number-input		pricePerNight\
 text-input-list		conditions
 
 ## Add Meetingrooms
 
-Page: hotels/:hotelID/
-Method: POST
+Page: hotels/:hotelID/\
+Method: POST\
 Endpoints:
 - /api/hotels/:hotelID/meetingrooms/
 Type: Single-Stage
 
 Elements:
 
-hidden-input		hotelID
-text-input			roomNr
-number-input		capacity
-number-input		pricePerHour
+hidden-input		hotelID\
+text-input			roomNr\
+number-input		capacity\
+number-input		pricePerHour\
 text-input-list		utilities
 
 ## Update Hotelrooms
 
-Page: hotels/:hotelID/
-Method: PUT
-Endpoints:
+Page: hotels/:hotelID/\
+Method: PUT\
+Endpoints:\
 - /api/hotels/:hotelID/rooms/:roomID
 Type: Single-Stage
 
 Elements:
 
-hidden-input		hotelID
-hidden-input		roomID
-text-input			roomNr
-number-input		capacity
-number-input		pricePerNight
+hidden-input		hotelID\
+hidden-input		roomID\
+text-input			roomNr\
+number-input		capacity\
+number-input		pricePerNight\
 text-input-list		conditions
 
 ## Update Meetingrooms
 
-Page: hotels/:hotelID/
-Method: PUT
+Page: hotels/:hotelID/\
+Method: PUT\
 Endpoints:
 - /api/hotels/:hotelID/meetingrooms/:meetingRoomID
 Type: Single-Stage
 
 Elements:
 
-hidden-input		hotelID
-hidden-input		meetingRoomID
-text-input			roomNr
-number-input		capacity
-number-input		pricePerHour
+hidden-input		hotelID\
+hidden-input		meetingRoomID\
+text-input			roomNr\
+number-input		capacity\
+number-input		pricePerHour\
 text-input-list		utilities
 
 ## Add Airport
 
-Page: newairport/
-Method: POST
+Page: newairport/\
+Method: POST\
 Endpoints:
 - /api/airports/
 Type: Single-Stage
 
 Elements:
 
-text-input		code
-text-input		name
-text-input		county
-text-input		city
+text-input		code\
+text-input		name\
+text-input		county\
+text-input		city\
 
 ## Add Flight
 
@@ -174,13 +174,13 @@ Type: Single-Stage
 
 Elements:
 
-dropdown		fromAirport
-dropdown		toAirport
-text-input		airline
-number-input	economyPrice
-number-input	premiumEconomyPrice
-number-input	businessPrice
-number-input	firstClassPrice
+dropdown		fromAirport\
+dropdown		toAirport\
+text-input		airline\
+number-input	economyPrice\
+number-input	premiumEconomyPrice\
+number-input	businessPrice\
+number-input	firstClassPrice\
 
 ## Update Flight
 
@@ -192,14 +192,14 @@ Type: Single-Stage
 
 Elements:
 
-hidden-input	flightID
-dropdown		fromAirport
-dropdown		toAirport
-text-input		airline
-number-input	economyPrice
-number-input	premiumEconomyPrice
-number-input	businessPrice
-number-input	firstClassPrice
+hidden-input	flightID\
+dropdown		fromAirport\
+dropdown		toAirport\
+text-input		airline\
+number-input	economyPrice\
+number-input	premiumEconomyPrice\
+number-input	businessPrice\
+number-input	firstClassPrice\
 
 # API-Endpunkte
 
