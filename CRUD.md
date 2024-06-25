@@ -2,7 +2,8 @@
 
 / (home)
 newbooking/
-newflight/
+flights/
+flights/:flightID
 hotels/
 hotels/:hotelID
 newairport/
@@ -87,7 +88,7 @@ dropdown	nearAirports
 Page: hotels/:hotelID/
 Method: POST
 Endpoints:
-	/api/hotels/:hotelID/rooms/
+- /api/hotels/:hotelID/rooms/
 Type: Single-Stage
 
 Elements:
@@ -119,7 +120,7 @@ text-input-list		utilities
 Page: hotels/:hotelID/
 Method: PUT
 Endpoints:
-	/api/hotels/:hotelID/rooms/:roomID
+- /api/hotels/:hotelID/rooms/:roomID
 Type: Single-Stage
 
 Elements:
@@ -153,7 +154,7 @@ text-input-list		utilities
 Page: newairport/
 Method: POST
 Endpoints:
-	/api/airports/
+- /api/airports/
 Type: Single-Stage
 
 Elements:
@@ -168,7 +169,7 @@ text-input		city
 Page: flights/
 Method: POST
 Endpoints:
-	/api/flights/
+- /api/flights/
 Type: Single-Stage
 
 Elements:
@@ -181,13 +182,12 @@ number-input	premiumEconomyPrice
 number-input	businessPrice
 number-input	firstClassPrice
 
-
 ## Update Flight
 
 Page: flights/:flightID
 Method: PUT
 Endpoints:
-	/api/flights/:flightID
+- /api/flights/:flightID
 Type: Single-Stage
 
 Elements:
