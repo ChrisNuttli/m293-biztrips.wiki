@@ -3,36 +3,36 @@
 / (home)\
 newbooking/\
 flights/\
-flights/:flightID\
+flights/:flightID/\
 hotels/\
-hotels/:hotelID\
-newairport/\
+hotels/:hotelID/\
+newairport/
 
 # Forms
 ## Book Trip
 
 Page: newbooking/\
 Method: GET & POST\
-Endpoints:
+Type: Multi-Stage\
+Endpoints:\
 - api/booking/
 - api/booking/participant/
 - api/booking/hotelroom/
 - api/booking/meeting/
 - api/booking/flight/
-Type: Multi-Stage
 
-Elements:
+Elements:\
 *Stage 1 - Datum und Teilnehmer*
 
 date-input	startDate\
-date-input	endDate<>
+date-input	endDate
 
-**Mehrere Einträge möglich**
+**Mehrere Einträge möglich**\
 text-input	participantFirstname\
 text-input	participantLastname\
 text-input	participantAddress\
 text-input	participantCity\
-text-input	participantEmail\
+text-input	participantEmail
 
 *Stage 2 - Flugtickets*
 
@@ -43,7 +43,7 @@ date-input	departureDateTime\
 date-input	arrivalDateTime\
 dropdown 	airline\
 radiobutton	class\
-dropdown	participant\
+dropdown	participant
 
 *Stage 3 - Hotelzimmer*
 
@@ -53,7 +53,7 @@ dropdown	Hotel
 date-input	checkinDateTime\
 date-input	checkoutDateTime\
 dropdown	participant\
-dropdown	hotelRoom\
+dropdown	hotelRoom
 
 *Stage 4 - Meetings*
 
@@ -61,18 +61,17 @@ dropdown	hotelRoom\
 dropdown	meetingRoom\
 date-input	date\
 time-input	startTime\
-time-input	endTime\
+time-input	endTime
 
 ## Add Hotel
 
 Page: hotels/\
 Method: POST\
-Endpoints:
+Type: Single-Stage\
+Endpoints:\
 - /api/hotels/
-Type: Single-Stage
 
-Elements:
-
+Elements:\
 text-input	name\
 text-input	address\
 text-input	city\
@@ -87,12 +86,11 @@ dropdown	nearAirports
 
 Page: hotels/:hotelID/\
 Method: POST\
-Endpoints:
+Type: Single-Stage\
+Endpoints:\
 - /api/hotels/:hotelID/rooms/
-Type: Single-Stage
 
-Elements:
-
+Elements:\
 hidden-input		hotelID\
 text-input			roomNr\
 number-input		capacity\
@@ -103,12 +101,11 @@ text-input-list		conditions
 
 Page: hotels/:hotelID/\
 Method: POST\
-Endpoints:
+Type: Single-Stage\
+Endpoints:\
 - /api/hotels/:hotelID/meetingrooms/
-Type: Single-Stage
 
-Elements:
-
+Elements:\
 hidden-input		hotelID\
 text-input			roomNr\
 number-input		capacity\
@@ -119,12 +116,11 @@ text-input-list		utilities
 
 Page: hotels/:hotelID/\
 Method: PUT\
+Type: Single-Stage\
 Endpoints:\
-- /api/hotels/:hotelID/rooms/:roomID
-Type: Single-Stage
+- /api/hotels/:hotelID/rooms/:roomID/
 
-Elements:
-
+Elements:\
 hidden-input		hotelID\
 hidden-input		roomID\
 text-input			roomNr\
@@ -136,12 +132,11 @@ text-input-list		conditions
 
 Page: hotels/:hotelID/\
 Method: PUT\
-Endpoints:
-- /api/hotels/:hotelID/meetingrooms/:meetingRoomID
-Type: Single-Stage
+Type: Single-Stage\
+Endpoints:\
+- /api/hotels/:hotelID/meetingrooms/:meetingRoomID/
 
-Elements:
-
+Elements:\
 hidden-input		hotelID\
 hidden-input		meetingRoomID\
 text-input			roomNr\
@@ -153,27 +148,25 @@ text-input-list		utilities
 
 Page: newairport/\
 Method: POST\
-Endpoints:
+Type: Single-Stage\
+Endpoints:\
 - /api/airports/
-Type: Single-Stage
 
-Elements:
-
+Elements:\
 text-input		code\
 text-input		name\
 text-input		county\
-text-input		city\
+text-input		city
 
 ## Add Flight
 
 Page: flights/
-Method: POST
-Endpoints:
+Method: POST\
+Type: Single-Stage\
+Endpoints:\
 - /api/flights/
-Type: Single-Stage
 
-Elements:
-
+Elements:\
 dropdown		fromAirport\
 dropdown		toAirport\
 text-input		airline\
@@ -184,14 +177,13 @@ number-input	firstClassPrice\
 
 ## Update Flight
 
-Page: flights/:flightID
-Method: PUT
-Endpoints:
-- /api/flights/:flightID
-Type: Single-Stage
+Page: flights/:flightID/\
+Method: PUT\
+Type: Single-Stage\
+Endpoints:\
+- /api/flights/:flightID/
 
-Elements:
-
+Elements:\
 hidden-input	flightID\
 dropdown		fromAirport\
 dropdown		toAirport\
@@ -199,18 +191,17 @@ text-input		airline\
 number-input	economyPrice\
 number-input	premiumEconomyPrice\
 number-input	businessPrice\
-number-input	firstClassPrice\
+number-input	firstClassPrice
 
 # API-Endpunkte
 
 | Method 	| Endpoint 												|
 | --- 		| --- 													|
-| POST		| api/booking/											|
-| POST		| api/booking/participant/								|
-| POST		| api/booking/hotelroom/								|
-| POST		| api/booking/meeting/									|
-| POST		| api/booking/flight/									|
-
+| POST		| api/bookings/											|
+| POST		| api/bookings/participants/								|
+| POST		| api/bookings/hotelrooms/								|
+| POST		| api/bookings/meetings/									|
+| POST		| api/bookings/flights/									|
 | POST		| api/hotels/											|
 | GET		| api/hotels/[:hotelID]									|
 | POST		| api/hotels/:hotelID/rooms/							|
