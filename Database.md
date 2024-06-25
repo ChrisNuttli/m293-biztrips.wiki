@@ -7,7 +7,7 @@ interface Airports {
 	airportID: Number;
 	airportCode: String;
 	airportName: String;
-	countries: String[];
+	country: String;
 	city: String;
 }
 
@@ -25,6 +25,7 @@ interface Hotels {
 interface MeetingRooms {
 	meetingRoomID: Number;
 	hotelID: Number;
+	roomNr: String;
 	pricePerHour: Number;
 	capacity: Number;
 	utilities: String[];
@@ -33,6 +34,7 @@ interface MeetingRooms {
 interface HotelRooms {
 	hotelRoomID: Number;
 	hotelID: Number;
+	roomNr: String;
 	capacity: Number;
 	pricePerNight: Number;
 	conditions: String[];
@@ -61,7 +63,7 @@ interface MeetingRoomBooking {
 
 interface FlightBookings {
 	bookingIDFK: Number;
-	customerIDFK: Number;
+	participantIDFK: Number;
 	flightIDFK: Number;
 	departureDateTime: [Number, Number, Number, Number, Number];
 	arrivalDateTime: [Number, Number, Number, Number, Number];
@@ -71,15 +73,16 @@ interface FlightBookings {
 
 interface HotelroomBookings {
 	bookingIDFK: Number;
-	customerIDFK: Number;
+	participantIDFK: Number;
 	hotelRoomIDFK: Number;
 	checkinDateTime: [Number, Number, Number, Number, Number];
 	checkoutDateTime: [Number, Number, Number, Number, Number];
 	price: Number;
 }
 
-interface Customers {
-	customerID: String;
+interface Participant {
+	participantID: Number;
+	bookingIDFK: Number;
 	firstname: String;
 	lastname: String;
 	address: String;
