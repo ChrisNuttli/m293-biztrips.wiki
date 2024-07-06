@@ -198,9 +198,9 @@ number-input	firstClassPrice
 | Method 	| Endpoint 												|
 | --- 		| --- 													|
 | POST		| api/bookings/											|
-| POST		| api/bookings/participants/								|
+| POST		| api/bookings/participants/							|
 | POST		| api/bookings/hotelrooms/								|
-| POST		| api/bookings/meetings/									|
+| POST		| api/bookings/meetings/								|
 | POST		| api/bookings/flights/									|
 | POST		| api/hotels/											|
 | GET		| api/hotels/[:hotelID]									|
@@ -208,10 +208,6 @@ number-input	firstClassPrice
 | GET		| api/hotels/:hotelID/rooms/[:roomID]/					|
 | PUT		| api/hotels/:hotelID/rooms/:roomID/					|
 | DELETE	| api/hotels/:hotelID/rooms/:roomID/					|
-| POST		| api/hotels/:hotelID/meetingrooms/						|
-| GET		| api/hotels/:hotelID/meetingrooms/[:meetingRoomID]/	|
-| PUT		| api/hotels/:hotelID/meetingrooms/:meetingRoomID/		|
-| DELETE	| api/hotels/:hotelID/meetingrooms/:meetingRoomID/		|
 | POST		| api/flights/											|
 | GET		| api/flights/[:flightID]/								|
 | PUT		| api/flights/:flightID/								|

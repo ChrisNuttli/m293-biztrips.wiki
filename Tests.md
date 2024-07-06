@@ -1,3 +1,57 @@
+
+## Airport
+### Flughafen hinzufügen
+
+Endpoint: /airports\
+Methode: POST
+
+#### Erfolgreicher POST
+
+Test-ID: AP-Post_1\
+Vorbereitung: Keine
+
+Body:
+``` json
+{
+	"iataCode": "ZRH",
+	"name": "Zürich Airport",
+	"country": "Switzerland",
+	"city": "Zürich"
+}
+```
+
+Erwartete Antwort: `201 Created`\
+Erhaltene Antwort: ``
+
+#### Konflikt wegen bestehender ID
+
+Test-ID: AP-Post_2\
+Vorbereitung: AP-Post_1 ausführen
+
+Body:
+``` json
+{
+	"id": 1,
+	"iataCode": "LAX",
+	"name": "Los Angeles International Airport",
+	"country": "United States",
+	"city": "Los Angeles"
+}
+```
+
+Erwartete Antwort: `409 Conflict`\
+Erhaltene Antwort: ``
+
+
+
+### Flughafen aktualisieren
+### Flughafen entfernen
+### Flughafen anhand des IATA-Codes auslesen
+### Alle Flughäfen auslesen
+### Flughäfen anhand des Landes auslesen
+### Flughäfen anhand der Stadt auslesen
+
+
 ## Vorgehen
 
 Damit die Test-Iterationen isoliert voneinander ablaufen wird die Datenbank vor jedem Testlauf geleert.
@@ -5,6 +59,7 @@ Um sicherzustellen, dass keine falschen Daten gespeichert werden, wird nach jede
 
 Weil viele der Objekte Abhängigkeiten zueinander haben, ist die Reihenfolge und Menge der POST-Requests wichtig.
 Es werden immer erst alle tests durchgeführt die fehlschlagen sollten, um dem "Fail-Fast"-Prinzip gerecht zu werden.
+
 
 ## Reihenfolge
 
