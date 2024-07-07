@@ -42,6 +42,27 @@ Body:
 Erwartete Antwort: `409 Conflict`\
 Erhaltene Antwort: ``
 
+#### Konflikt wegen bestehendem IATA-Code
+
+Test-ID: AP-Post_3\
+Vorbereitung: AP-Post_1 ausführen
+
+Body:
+``` json
+{
+	"iataCode": "ZRH",
+	"name": "Zürich Airport",
+	"country": "Switzerland",
+	"city": "Zürich"
+}
+```
+
+Erwartete Antwort: `409 Conflict`\
+Erhaltene Antwort: ``
+
+#### Fehlende Daten
+
+#### Ungültige Daten
 
 
 ### Flughafen aktualisieren
